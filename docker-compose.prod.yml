@@ -1,0 +1,29 @@
+services:
+  caddy:
+    build:
+      context: caddy
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN: ${DOMAIN}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN}
+    depends_on:
+      - app
+
+  app:
+    environment:
+      BOT_MODE: webhook
+      WEBHOOK_BASE_URL: https://${DOMAIN}
+      APP_ENV: prod
+
+volumes:
+  caddy_data:
+  caddy_config:

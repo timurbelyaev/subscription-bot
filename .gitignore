@@ -1,0 +1,52 @@
+# Secrets / env
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# venv
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Alembic — миграции коммитим, но не локальный sqlite если кто-то попробует
+*.sqlite
+*.db
+
+# Docker volumes
+docker-data/
+
+# OS
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# tmp
+tmp/
+
+# Miniapp
+miniapp/node_modules/
+miniapp/dist/
+miniapp/.env.local

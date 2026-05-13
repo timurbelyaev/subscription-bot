@@ -1,0 +1,25 @@
+# Bot framework
+aiogram==3.13.1
+
+# DB
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+alembic==1.13.3
+
+# Settings
+pydantic==2.9.2
+pydantic-settings==2.6.0
+
+# Queue / scheduler
+arq==0.26.1
+redis==5.1.1
+
+# Utilities
+python-dotenv==1.0.1
+
+# Payments
+yookassa==3.5.0
+
+# Dev / tests (заголовок на будущее)
+pytest==8.3.3
+pytest-asyncio==0.24.0

@@ -1,0 +1,13 @@
+# Dev overrides: applied automatically with `docker compose up`
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"
+
+  app:
+    ports:
+      - "8000:8000"

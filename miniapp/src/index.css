@@ -1,0 +1,375 @@
+:root {
+  --bg: #0b0d14;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-hover: rgba(255, 255, 255, 0.075);
+  --border: rgba(255, 255, 255, 0.08);
+  --gold: #c9a84c;
+  --gold-soft: rgba(201, 168, 76, 0.18);
+  --gold-gradient: linear-gradient(135deg, #d4aa4e 0%, #a8832e 100%);
+  --text: #f0f2f8;
+  --muted: rgba(240, 242, 248, 0.45);
+  --success: #3dd68c;
+  --success-bg: rgba(61, 214, 140, 0.12);
+  --warning: #f0a84c;
+  --warning-bg: rgba(240, 168, 76, 0.12);
+  --danger: #f06060;
+  --radius: 16px;
+  --side: 16px;
+  --gap: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ─── Layout ─── */
+
+.screen {
+  min-height: 100vh;
+  padding: 20px var(--side) env(safe-area-inset-bottom, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.screen--center {
+  justify-content: center;
+  align-items: center;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ─── Spinner ─── */
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Channel header ─── */
+
+.channel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 6px;
+}
+
+.channel-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--gold-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1408;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.channel-name {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+/* ─── Card ─── */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ─── Status card ─── */
+
+.status-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.status-card::after {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 140px;
+  height: 140px;
+  background: var(--gold-soft);
+  border-radius: 50%;
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 18px;
+  letter-spacing: 0.01em;
+}
+
+.status-badge--active {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-badge--grace {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.days-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.days-number {
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.plan-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gold);
+  margin-top: 6px;
+}
+
+/* ─── Toggle ─── */
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toggle {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.toggle--on {
+  background: var(--gold-gradient);
+}
+
+.toggle--on::after {
+  transform: translateX(22px);
+  background: #fff;
+}
+
+/* ─── Section label ─── */
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding-top: 4px;
+}
+
+/* ─── Plan cards ─── */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plan-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  color: var(--text);
+  transition: border-color 0.15s, background 0.15s;
+  outline: none;
+}
+
+.plan-card:active {
+  background: var(--surface-hover);
+}
+
+.plan-card--selected {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.plan-emoji {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.plan-label {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.plan-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ─── Buttons ─── */
+
+.btn {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+  outline: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+  opacity: 0.82;
+}
+
+.btn--primary {
+  background: var(--gold-gradient);
+  color: #1a1408;
+}
+
+.btn--primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--secondary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.buy-error {
+  font-size: 13px;
+  color: var(--danger);
+  text-align: center;
+  padding: 0 4px;
+}
+
+/* ─── Page title ─── */
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 4px 0 6px;
+}
+
+/* ─── Transaction rows ─── */
+
+.tx-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tx-kind {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tx-amount {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.tx-status--success {
+  color: var(--success);
+}
+
+.tx-status--pending {
+  color: var(--warning);
+}
+
+.tx-status--failed,
+.tx-status--refunded {
+  color: var(--danger);
+}
